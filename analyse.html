@@ -4,14 +4,14 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>Analyse – MK Movetica</title>
-<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700;800&display=swap" rel="stylesheet">
 
 <style>
 *{margin:0;padding:0;box-sizing:border-box;}
-body{font-family:'Inter',sans-serif;background:#0f2d3a;color:white;}
+body{font-family:system-ui,-apple-system,'Segoe UI',Roboto,Arial,sans-serif;background:#0f2d3a;color:white;}
 section{padding:110px 20px;text-align:center;}
 .container{max-width:750px;margin:0 auto;}
-h1{font-size:36px;margin-bottom:20px;}
+h1{font-size:36px;margin-bottom:20px;overflow-wrap:anywhere;hyphens:auto;}
+@media(max-width:600px){h1{font-size:26px;}section{padding:70px 16px;}form{padding:24px;}}
 form{background:#0c2430;padding:40px;border-radius:12px;text-align:left;}
 .step-title{margin-top:25px;font-weight:600;}
 input,select,textarea{width:100%;margin-top:8px;padding:12px;border-radius:6px;border:none;}
@@ -29,6 +29,16 @@ button{margin-top:30px;width:100%;padding:15px;background:#f4a621;border:none;bo
 <h1>Automatisierungspotenzial-Analyse</h1>
 
 <form id="analysis-form">
+
+<div class="step-title">Branche</div>
+<select name="Branche" required>
+<option value="">Bitte auswählen</option>
+<option>Immobilienvertrieb / Makler</option>
+<option>Handwerk</option>
+<option>Bau / Bauträger</option>
+<option>Andere Branche</option>
+</select>
+
 
 <div class="step-title">Monatliches Anfragevolumen</div>
 <select name="Anfragevolumen" required>
@@ -53,6 +63,11 @@ button{margin-top:30px;width:100%;padding:15px;background:#f4a621;border:none;bo
 
 <div class="step-title">E-Mail-Adresse</div>
 <input type="email" name="email" required>
+
+<label style="display:flex;gap:10px;align-items:flex-start;margin-top:25px;font-size:15px;">
+<input type="checkbox" name="Datenschutz" value="akzeptiert" required style="width:auto;margin-top:4px;">
+<span>Ich habe die <a href="datenschutz.html" style="color:#f4a621;">Datenschutzerklärung</a> gelesen und bin einverstanden, dass meine Angaben zur Bearbeitung meiner Anfrage verarbeitet und dafür über Formspree (USA) übermittelt werden.</span>
+</label>
 
 <button type="submit">Analyse übermitteln</button>
 
