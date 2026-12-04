@@ -3,55 +3,65 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Analyse eingegangen – MK Movetica</title>
-
-<style>
-body{
-margin:0;
-font-family:system-ui,-apple-system,'Segoe UI',Roboto,Arial,sans-serif;
-background:#0f2d3a;
-color:white;
-text-align:center;
-}
-.container{
-max-width:700px;
-margin:140px auto;
-padding:40px;
-}
-h1{
-font-size:34px;
-margin-bottom:25px;
-}
-p{
-font-size:18px;
-opacity:0.95;
-}
-.footer{
-margin-top:80px;
-font-size:14px;
-opacity:0.7;
-}
-</style>
-
-<script>
-setTimeout(function(){
-  window.location.href = "index.html";
-}, 3000);
-</script>
-
+<title>Vielen Dank – MK Movetica</title>
+<meta name="description" content="Ihre Angaben wurden übermittelt.">
+<link rel="canonical" href="https://www.mkmovetica.de/danke.html">
+<meta property="og:type" content="website">
+<meta property="og:locale" content="de_DE">
+<meta property="og:title" content="Vielen Dank – MK Movetica">
+<meta property="og:description" content="Ihre Angaben wurden übermittelt.">
+<meta property="og:image" content="https://www.mkmovetica.de/img/og.png">
+<meta name="theme-color" content="#0a1f3c">
+<link rel="icon" type="image/png" href="img/favicon.png">
+<link rel="apple-touch-icon" href="img/apple-touch-icon.png">
+<link rel="stylesheet" href="style.css?v=3">
 </head>
-
 <body>
-
-<div class="container">
-<h1>Analyse erfolgreich übermittelt.</h1>
-<p>Ihre Angaben werden strukturell geprüft.</p>
-<p>Sie erhalten innerhalb von 24 Stunden eine Rückmeldung.</p>
+<header class="header">
+<div class="wrap">
+<a class="brand" href="index.html" aria-label="MK Movetica Startseite"><img src="img/logo.png" alt="MK Movetica" width="143" height="38"></a>
+<button class="burger" aria-label="Menü öffnen" aria-expanded="false" onclick="var m=document.getElementById('menu');m.classList.toggle('open');this.setAttribute('aria-expanded',m.classList.contains('open'))"><span></span><span></span><span></span></button>
+<nav class="menu" id="menu">
+<a href="index.html#leistung">Leistung</a>
+<a href="index.html#ablauf">Ablauf</a>
+<a href="index.html#faq">Fragen</a>
+<a href="ratgeber.html">Ratgeber</a>
+<a class="btn small" href="analyse.html">Kostenlos prüfen lassen</a>
+</nav>
 </div>
+</header>
 
-<div class="footer">
-Sie werden automatisch zurück zur Startseite geleitet.
+<main>
+<section class="hero" style="min-height:60vh">
+<div class="wrap narrow center">
+<div style="display:flex;justify-content:center;margin-bottom:18px"><svg width="64" height="64" viewBox="0 0 24 24" fill="none" aria-hidden="true"><circle cx="12" cy="12" r="11" fill="#e6f5ec"/><path d="M7 12.5l3.2 3.2L17 9" stroke="#14804a" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg></div>
+<h1 style="font-size:clamp(30px,4vw,42px)">Vielen Dank – Ihre Angaben sind angekommen.</h1>
+<p class="lead" style="margin-top:16px">Wir sehen uns Ihre Angaben an und melden uns zeitnah per E-Mail bei Ihnen.</p>
+<div style="margin-top:32px"><a class="btn" href="index.html">Zur Startseite</a></div>
 </div>
-
+</section>
+</main>
+<footer class="footer">
+<div class="wrap">
+<div>
+<img src="img/logo.png" alt="MK Movetica" width="128" height="34">
+<p>Anfragen-Service für Handwerksbetriebe und Bauunternehmen. Wir beantworten, klären und sortieren – Sie entscheiden.</p>
+</div>
+<div>
+<h4>Seiten</h4>
+<a href="index.html#leistung">Leistung</a>
+<a href="index.html#ablauf">Ablauf</a>
+<a href="ratgeber.html">Ratgeber</a>
+<a href="analyse.html">Kostenlose Ersteinschätzung</a>
+</div>
+<div>
+<h4>Kontakt &amp; Rechtliches</h4>
+<a href="mailto:service@mkmovetica.de">service@mkmovetica.de</a>
+<a href="impressum.html">Impressum</a>
+<a href="datenschutz.html">Datenschutz</a>
+</div>
+<div class="bottom"><span>© 2026 MK Movetica</span><span>Keine Cookies · keine Tracking-Werkzeuge</span></div>
+</div>
+</footer>
 </body>
 </html>

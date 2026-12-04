@@ -3,102 +3,108 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Analyse – MK Movetica</title>
-
-<style>
-*{margin:0;padding:0;box-sizing:border-box;}
-body{font-family:system-ui,-apple-system,'Segoe UI',Roboto,Arial,sans-serif;background:#0f2d3a;color:white;}
-section{padding:110px 20px;text-align:center;}
-.container{max-width:750px;margin:0 auto;}
-h1{font-size:36px;margin-bottom:20px;overflow-wrap:anywhere;hyphens:auto;}
-@media(max-width:600px){h1{font-size:26px;}section{padding:70px 16px;}form{padding:24px;}}
-form{background:#0c2430;padding:40px;border-radius:12px;text-align:left;}
-.step-title{margin-top:25px;font-weight:600;}
-input,select,textarea{width:100%;margin-top:8px;padding:12px;border-radius:6px;border:none;}
-button{margin-top:30px;width:100%;padding:15px;background:#f4a621;border:none;border-radius:6px;font-weight:700;}
-.footer{background:#081a22;padding:45px;font-size:14px;text-align:center;margin-top:80px;}
-.footer a{color:#f4a621;text-decoration:none;}
-</style>
+<title>Kostenlose Ersteinschätzung – MK Movetica</title>
+<meta name="description" content="Kostenlose und unverbindliche Ersteinschätzung: Wie viel Zeit und wie viele Aufträge stecken in den Kundenanfragen Ihres Handwerks- oder Baubetriebs?">
+<link rel="canonical" href="https://www.mkmovetica.de/analyse.html">
+<meta property="og:type" content="website">
+<meta property="og:locale" content="de_DE">
+<meta property="og:title" content="Kostenlose Ersteinschätzung – MK Movetica">
+<meta property="og:description" content="Kostenlose und unverbindliche Ersteinschätzung: Wie viel Zeit und wie viele Aufträge stecken in den Kundenanfragen Ihres Handwerks- oder Baubetriebs?">
+<meta property="og:image" content="https://www.mkmovetica.de/img/og.png">
+<meta name="theme-color" content="#0a1f3c">
+<link rel="icon" type="image/png" href="img/favicon.png">
+<link rel="apple-touch-icon" href="img/apple-touch-icon.png">
+<link rel="stylesheet" href="style.css?v=3">
 </head>
-
 <body>
+<header class="header">
+<div class="wrap">
+<a class="brand" href="index.html" aria-label="MK Movetica Startseite"><img src="img/logo.png" alt="MK Movetica" width="143" height="38"></a>
+<button class="burger" aria-label="Menü öffnen" aria-expanded="false" onclick="var m=document.getElementById('menu');m.classList.toggle('open');this.setAttribute('aria-expanded',m.classList.contains('open'))"><span></span><span></span><span></span></button>
+<nav class="menu" id="menu">
+<a href="index.html#leistung">Leistung</a>
+<a href="index.html#ablauf">Ablauf</a>
+<a href="index.html#faq">Fragen</a>
+<a href="ratgeber.html">Ratgeber</a>
+<a class="btn small" href="analyse.html">Kostenlos prüfen lassen</a>
+</nav>
+</div>
+</header>
 
-<section>
-<div class="container">
-
-<h1>Automatisierungspotenzial-Analyse</h1>
-
-<form id="analysis-form">
-
-<div class="step-title">Branche</div>
-<select name="Branche" required>
-<option value="">Bitte auswählen</option>
-<option>Handwerk</option>
-<option>Bau / Bauträger</option>
-<option>Andere Branche</option>
-</select>
-
-
-<div class="step-title">Monatliche Kundenanfragen</div>
-<select name="Anfragevolumen" required>
-<option value="">Bitte auswählen</option>
-<option>Unter 10 Anfragen</option>
-<option>10–30 Anfragen</option>
-<option>30–60 Anfragen</option>
-<option>60–100 Anfragen</option>
-<option>100+ Anfragen</option>
-</select>
-
-<div class="step-title">Aktuelle Terminquote</div>
-<input type="text" name="Terminquote" required>
-
-<div class="step-title">Verwaltungsaufwand</div>
-<input type="text" name="Verwaltungszeit" required>
-
-<div class="step-title">CRM / System</div>
-<input type="text" name="CRM">
-
-<div class="step-title">Konkretes Ziel</div>
-<textarea name="Ziel" rows="3" required></textarea>
-
-<div class="step-title">E-Mail-Adresse</div>
-<input type="email" name="email" required>
-
-<label style="display:flex;gap:10px;align-items:flex-start;margin-top:25px;font-size:15px;">
-<input type="checkbox" name="Datenschutz" value="akzeptiert" required style="width:auto;margin-top:4px;">
-<span>Ich habe die <a href="datenschutz.html" style="color:#f4a621;">Datenschutzerklärung</a> gelesen und bin einverstanden, dass meine Angaben zur Bearbeitung meiner Anfrage verarbeitet und dafür über Formspree (USA) übermittelt werden.</span>
-</label>
-
-<button type="submit">Analyse übermitteln</button>
-
+<main>
+<div class="pagehead"><div class="wrap narrow">
+<span class="eyebrow">Kostenlos &amp; unverbindlich</span>
+<h1>Ersteinschätzung für Ihren Betrieb</h1>
+<p class="lead">Ein paar kurze Angaben – Sie erhalten eine ehrliche Einschätzung, wie viel Zeit und wie viele Aufträge in Ihren Anfragen stecken.</p>
+</div></div>
+<section style="padding-top:48px">
+<div class="wrap formgrid">
+<form id="analysis-form" class="formcard">
+<div class="two">
+<div class="field"><label for="f-branche">Branche</label>
+<select id="f-branche" name="Branche" required><option value="">Bitte auswählen</option><option>Handwerk</option><option>Bau / Bauträger</option><option>Andere Branche</option></select></div>
+<div class="field"><label for="f-vol">Kundenanfragen pro Monat</label>
+<select id="f-vol" name="Anfragevolumen" required><option value="">Bitte auswählen</option><option>Unter 10 Anfragen</option><option>10–30 Anfragen</option><option>30–60 Anfragen</option><option>60–100 Anfragen</option><option>100+ Anfragen</option></select></div>
+</div>
+<div class="two">
+<div class="field"><label for="f-quote">Wie viele Anfragen werden zum Auftrag?</label>
+<input id="f-quote" type="text" name="Terminquote" placeholder="z. B. etwa jede vierte" required></div>
+<div class="field"><label for="f-zeit">Zeitaufwand für Anfragen</label>
+<input id="f-zeit" type="text" name="Verwaltungszeit" placeholder="z. B. 5 Stunden pro Woche" required></div>
+</div>
+<div class="field"><label for="f-crm">Womit arbeiten Sie heute? <span style="font-weight:400;color:var(--muted)">(optional)</span></label>
+<input id="f-crm" type="text" name="CRM" placeholder="z. B. E-Mail, Excel, Handwerkersoftware"></div>
+<div class="field"><label for="f-ziel">Was wäre für Sie das wichtigste Ergebnis?</label>
+<textarea id="f-ziel" name="Ziel" rows="3" placeholder="z. B. weniger Abendarbeit, schneller antworten, weniger unnötige Besichtigungen" required></textarea></div>
+<div class="field"><label for="f-mail">E-Mail-Adresse für die Rückmeldung</label>
+<input id="f-mail" type="email" name="email" autocomplete="email" required></div>
+<label class="consent"><input type="checkbox" name="Datenschutz" value="akzeptiert" required>
+<span>Ich habe die <a href="datenschutz.html">Datenschutzerklärung</a> gelesen und bin einverstanden, dass meine Angaben zur Bearbeitung meiner Anfrage verarbeitet und dafür über Formspree (USA) übermittelt werden.</span></label>
+<button class="btn" type="submit">Ersteinschätzung anfordern <span aria-hidden="true">→</span></button>
+<div class="formerr" id="formerr" role="alert">Das Senden hat nicht geklappt. Bitte versuchen Sie es erneut oder schreiben Sie an <a href="mailto:service@mkmovetica.de">service@mkmovetica.de</a>.</div>
 </form>
-
+<aside class="side">
+<div class="card"><div class="icon"><svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="#1769d6" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 22c5 0 9-4 9-9s-4-9-9-9-9 4-9 9 4 9 9 9z"/><path d="M12 7v5l3 2"/></svg></div><h3>Was Sie erhalten</h3><p>Eine kurze, ehrliche Einschätzung per E-Mail: wo Zeit verloren geht und ob unser Service zu Ihrem Betrieb passt.</p></div>
+<div class="card"><div class="icon"><svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="#1769d6" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3l8 3v6c0 4.5-3.4 8.3-8 9-4.6-.7-8-4.5-8-9V6l8-3z"/><path d="M8.5 12l2.5 2.5 4.5-5"/></svg></div><h3>Unverbindlich</h3><p>Keine Kosten, kein Abo, kein Vertreterbesuch. Ihre Angaben nutzen wir nur für diese Anfrage.</p></div>
+</aside>
 </div>
 </section>
-
-<div class="footer">
-© 2026 MK Movetica<br><br>
-<a href="impressum.html">Impressum</a> | 
+</main>
+<script>
+(function(){
+var form=document.getElementById("analysis-form"),err=document.getElementById("formerr");
+form.addEventListener("submit",async function(e){
+e.preventDefault();err.style.display="none";
+var b=form.querySelector("button");b.disabled=true;b.style.opacity=.7;
+try{
+var r=await fetch("https://formspree.io/f/mnjbbbnk",{method:"POST",body:new FormData(form),headers:{"Accept":"application/json"}});
+if(r.ok){window.location.href="danke.html";return;}
+}catch(x){}
+err.style.display="block";b.disabled=false;b.style.opacity=1;
+});
+})();
+</script>
+<footer class="footer">
+<div class="wrap">
+<div>
+<img src="img/logo.png" alt="MK Movetica" width="128" height="34">
+<p>Anfragen-Service für Handwerksbetriebe und Bauunternehmen. Wir beantworten, klären und sortieren – Sie entscheiden.</p>
+</div>
+<div>
+<h4>Seiten</h4>
+<a href="index.html#leistung">Leistung</a>
+<a href="index.html#ablauf">Ablauf</a>
+<a href="ratgeber.html">Ratgeber</a>
+<a href="analyse.html">Kostenlose Ersteinschätzung</a>
+</div>
+<div>
+<h4>Kontakt &amp; Rechtliches</h4>
+<a href="mailto:service@mkmovetica.de">service@mkmovetica.de</a>
+<a href="impressum.html">Impressum</a>
 <a href="datenschutz.html">Datenschutz</a>
 </div>
-
-<script>
-const form=document.getElementById("analysis-form");
-form.addEventListener("submit",async function(e){
-e.preventDefault();
-const data=new FormData(form);
-const response=await fetch("https://formspree.io/f/mnjbbbnk",{
-method:"POST",
-body:data,
-headers:{'Accept':'application/json'}
-});
-if(response.ok){
-window.location.href="danke.html";
-}else{
-alert("Fehler beim Senden. Bitte erneut versuchen.");
-}
-});
-</script>
-
+<div class="bottom"><span>© 2026 MK Movetica</span><span>Keine Cookies · keine Tracking-Werkzeuge</span></div>
+</div>
+</footer>
 </body>
 </html>

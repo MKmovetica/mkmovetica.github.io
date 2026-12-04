@@ -2,131 +2,199 @@
 <html lang="de">
 <head>
 <meta charset="UTF-8">
-<meta name="description" content="MK Movetica beantwortet und sortiert Kundenanfragen für Handwerksbetriebe und Bauunternehmen: schnelle Erstantwort, fehlende Angaben klären, Aufträge priorisieren.">
-<meta property="og:title" content="MK Movetica">
-<meta property="og:description" content="Anfragen-Service für Handwerk und Bau: schnelle Erstantwort, fehlende Angaben klären, Aufträge priorisieren.">
-<meta property="og:image" content="https://www.mkmovetica.de/logo.png">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>MK Movetica – Anfragen-Service für Handwerk und Bau</title>
-
-<style>
-*{margin:0;padding:0;box-sizing:border-box;}
-body{font-family:system-ui,-apple-system,'Segoe UI',Roboto,Arial,sans-serif;background:#0f2d3a;color:white;line-height:1.6;}
-section{padding:110px 20px;text-align:center;}
-.container{max-width:1000px;margin:0 auto;}
-.logo{width:210px;margin-bottom:60px;}
-h1{font-size:44px;font-weight:800;margin-bottom:25px;}
-h2{font-size:30px;margin-bottom:30px;}
-p{font-size:18px;opacity:0.95;}
-.btn{display:inline-block;margin-top:45px;padding:16px 34px;background:#f4a621;color:#0f2d3a;text-decoration:none;font-weight:700;border-radius:6px;}
-.btn:hover{background:#ffb733;}
-.dark{background:#0c2430;}
-.light{background:#f4f4f4;color:#0f2d3a;}
-.box{background:white;color:#0f2d3a;padding:45px;border-radius:14px;box-shadow:0 15px 40px rgba(0,0,0,0.15);margin-top:40px;text-align:left;}
-.footer{background:#081a22;padding:40px;font-size:14px;text-align:center;}
-.nav{display:flex;gap:22px;justify-content:center;flex-wrap:wrap;padding:18px 20px;background:#081a22;font-weight:600;}
-.nav a{color:#fff;text-decoration:none;}
-.nav a:hover{color:#f4a621;}
-.cards{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:24px;margin-top:40px;}
-.card{background:white;color:#0f2d3a;padding:32px;border-radius:14px;text-align:left;}
-.card h3{margin-bottom:12px;}
-.card a{color:#c47d00;font-weight:700;text-decoration:none;}
-@media(max-width:600px){h1{font-size:30px;}section{padding:70px 16px;}}
-.footer a{color:#f4a621;text-decoration:none;}
-</style>
+<meta name="description" content="MK Movetica beantwortet und sortiert Kundenanfragen für Handwerksbetriebe und Bauunternehmen: schnelle Erstantwort, fehlende Angaben klären, Aufträge priorisieren.">
+<link rel="canonical" href="https://www.mkmovetica.de/">
+<meta property="og:type" content="website">
+<meta property="og:locale" content="de_DE">
+<meta property="og:title" content="MK Movetica – Anfragen-Service für Handwerk und Bau">
+<meta property="og:description" content="MK Movetica beantwortet und sortiert Kundenanfragen für Handwerksbetriebe und Bauunternehmen: schnelle Erstantwort, fehlende Angaben klären, Aufträge priorisieren.">
+<meta property="og:image" content="https://www.mkmovetica.de/img/og.png">
+<meta name="theme-color" content="#0a1f3c">
+<link rel="icon" type="image/png" href="img/favicon.png">
+<link rel="apple-touch-icon" href="img/apple-touch-icon.png">
+<link rel="stylesheet" href="style.css?v=3">
 </head>
-
 <body>
+<header class="header">
+<div class="wrap">
+<a class="brand" href="index.html" aria-label="MK Movetica Startseite"><img src="img/logo.png" alt="MK Movetica" width="143" height="38"></a>
+<button class="burger" aria-label="Menü öffnen" aria-expanded="false" onclick="var m=document.getElementById('menu');m.classList.toggle('open');this.setAttribute('aria-expanded',m.classList.contains('open'))"><span></span><span></span><span></span></button>
+<nav class="menu" id="menu">
+<a href="index.html#leistung">Leistung</a>
+<a href="index.html#ablauf">Ablauf</a>
+<a href="index.html#faq">Fragen</a>
+<a href="ratgeber.html">Ratgeber</a>
+<a class="btn small" href="analyse.html">Kostenlos prüfen lassen</a>
+</nav>
+</div>
+</header>
 
-<nav class="nav">
-<a href="index.html">Start</a>
+<main>
+<section class="hero">
+<div class="wrap">
+<div>
+<span class="eyebrow">Anfragen-Service für Handwerk &amp; Bau</span>
+<h1>Mehr Aufträge aus den Anfragen, <em>die Sie schon haben.</em></h1>
+<p class="lead">Sie stehen auf der Baustelle – wir kümmern uns darum, dass keine Kundenanfrage liegen bleibt. Schnelle Erstantwort in Ihrem Namen, fehlende Angaben geklärt, alles übersichtlich sortiert.</p>
+<div class="actions">
+<a class="btn" href="analyse.html">Kostenlose Ersteinschätzung <span aria-hidden="true">→</span></a>
+<a class="btn ghost" href="#ablauf">So funktioniert's</a>
+</div>
+<ul class="checks">
+<li><svg width="22" height="22" viewBox="0 0 24 24" fill="none" aria-hidden="true"><circle cx="12" cy="12" r="11" fill="#e6f5ec"/><path d="M7 12.5l3.2 3.2L17 9" stroke="#14804a" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg><span>Keine Preis- oder Terminzusagen ohne Ihre Freigabe</span></li>
+<li><svg width="22" height="22" viewBox="0 0 24 24" fill="none" aria-hidden="true"><circle cx="12" cy="12" r="11" fill="#e6f5ec"/><path d="M7 12.5l3.2 3.2L17 9" stroke="#14804a" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg><span>Antworten in Ihrem Ton und nach Ihren Vorgaben</span></li>
+<li><svg width="22" height="22" viewBox="0 0 24 24" fill="none" aria-hidden="true"><circle cx="12" cy="12" r="11" fill="#e6f5ec"/><path d="M7 12.5l3.2 3.2L17 9" stroke="#14804a" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg><span>Ersteinschätzung kostenlos und unverbindlich</span></li>
+</ul>
+</div>
+<div>
+<div class="mock" role="img" aria-label="Beispielansicht einer sortierten Anfragen-Übersicht">
+<div class="mock-top"><b>Anfragen heute</b><small>Beispielansicht</small></div>
+<div class="row"><div class="av">DS</div><div><strong>Dachsanierung, Einfamilienhaus</strong><span>Fotos und Maße vollständig</span></div><span class="chip ok">Besichtigung lohnt</span></div>
+<div class="row"><div class="av">BA</div><div><strong>Badumbau, Wunschtermin März</strong><span>Rückfrage zu Budget gesendet</span></div><span class="chip ask">Rückfrage läuft</span></div>
+<div class="row"><div class="av">WS</div><div><strong>Wasserschaden Küche</strong><span>Kunde bittet um schnellen Rückruf</span></div><span class="chip hot">Eilt</span></div>
+<div class="row"><div class="av">GZ</div><div><strong>Gartenzaun 8 m, außerhalb Einsatzgebiet</strong><span>Freundliche Absage vorbereitet</span></div><span class="chip no">Passt nicht</span></div>
+</div>
+<p class="caption">Illustration – so sieht Ihre tägliche Übersicht aus.</p>
+</div>
+</div>
+</section>
+
+<section class="alt">
+<div class="wrap">
+<div class="grid2" style="align-items:center">
+<div>
+<span class="eyebrow">Die Herausforderung</span>
+<h2>Anfragen gibt es genug. Die Zeit dafür fehlt.</h2>
+<p class="lead">Anfragen kommen unvollständig, zur falschen Zeit und über viele Wege: Telefon, E-Mail, Website, Portale. Wer nicht schnell antwortet, verliert den Auftrag – oft an den Betrieb, der sich zuerst meldet.</p>
+</div>
+<ul class="pain">
+<li><svg width="22" height="22" viewBox="0 0 24 24" fill="none" aria-hidden="true"><circle cx="12" cy="12" r="11" fill="#fde8e8"/><path d="M8.5 8.5l7 7M15.5 8.5l-7 7" stroke="#b42318" stroke-width="2.2" stroke-linecap="round"/></svg><span><b>Anfragen bleiben tagelang liegen</b>, weil abends die Kraft fehlt.</span></li>
+<li><svg width="22" height="22" viewBox="0 0 24 24" fill="none" aria-hidden="true"><circle cx="12" cy="12" r="11" fill="#fde8e8"/><path d="M8.5 8.5l7 7M15.5 8.5l-7 7" stroke="#b42318" stroke-width="2.2" stroke-linecap="round"/></svg><span><b>Rückrufe und Nachfragen</b> fressen Feierabend und Wochenende.</span></li>
+<li><svg width="22" height="22" viewBox="0 0 24 24" fill="none" aria-hidden="true"><circle cx="12" cy="12" r="11" fill="#fde8e8"/><path d="M8.5 8.5l7 7M15.5 8.5l-7 7" stroke="#b42318" stroke-width="2.2" stroke-linecap="round"/></svg><span><b>Besichtigungen für Aufträge, die nicht passen</b> – Budget, Ort oder Umfang stimmen nicht.</span></li>
+<li><svg width="22" height="22" viewBox="0 0 24 24" fill="none" aria-hidden="true"><circle cx="12" cy="12" r="11" fill="#fde8e8"/><path d="M8.5 8.5l7 7M15.5 8.5l-7 7" stroke="#b42318" stroke-width="2.2" stroke-linecap="round"/></svg><span><b>Der Kunde hat längst woanders zugesagt</b>, bevor Sie antworten konnten.</span></li>
+</ul>
+</div>
+</div>
+</section>
+
+<section id="leistung">
+<div class="wrap">
+<div class="section-head center">
+<span class="eyebrow">Leistung</span>
+<h2>So entlastet MK Movetica Ihren Betrieb</h2>
+<p class="lead">Drei klare Bausteine. Sie behalten jederzeit die Entscheidung.</p>
+</div>
+<div class="grid3">
+<div class="card"><div class="icon"><svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="#1769d6" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 12a8 8 0 0 1-11.6 7.1L4 20l1-4.6A8 8 0 1 1 21 12z"/><path d="M8.5 11h7M8.5 14h4"/></svg></div><h3>Schnelle Erstantwort</h3><p>Jede Anfrage bekommt zeitnah eine freundliche, fachlich passende Antwort in Ihrem Namen – nach Ihren Vorgaben und in Ihrem Ton.</p></div>
+<div class="card"><div class="icon"><svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="#1769d6" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 6h11M9 12h11M9 18h11"/><path d="M4 6l1 1 2-2M4 12l1 1 2-2M4 18l1 1 2-2"/></svg></div><h3>Fehlende Angaben klären</h3><p>Maße, Fotos, Adresse, Wunschtermin, Budgetrahmen: Wir fragen gezielt nach, bevor Sie Zeit in Fahrt und Besichtigung investieren.</p></div>
+<div class="card"><div class="icon"><svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="#1769d6" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 6h18M6 12h12M10 18h4"/></svg></div><h3>Sortiert und priorisiert</h3><p>Sie erhalten eine klare Übersicht: Was ist ein echter Auftrag, was eilt, was passt nicht. Sie entscheiden in Minuten statt Stunden.</p></div>
+</div>
+</div>
+</section>
+
+<section class="alt" id="ablauf">
+<div class="wrap">
+<div class="section-head center">
+<span class="eyebrow">Ablauf</span>
+<h2>In vier Schritten startklar</h2>
+<p class="lead">Kein neues Programm, keine Umstellung im Betrieb.</p>
+</div>
+<div class="steps">
+<div class="step"><h3>Kurz-Check</h3><p>Sie füllen die kostenlose Ersteinschätzung aus – dauert etwa zwei Minuten.</p></div>
+<div class="step"><h3>Vorgaben festlegen</h3><p>Leistungen, Einsatzgebiet, Ton und No-Gos: Wir halten fest, wie Ihr Betrieb antworten soll.</p></div>
+<div class="step"><h3>Testphase</h3><p>Wir bearbeiten eine Auswahl echter Anfragen. Sie sehen jede Antwort und geben sie frei.</p></div>
+<div class="step"><h3>Laufender Betrieb</h3><p>Sie erhalten Ihre sortierte Übersicht und kümmern sich nur noch um die passenden Aufträge.</p></div>
+</div>
+</div>
+</section>
+
+<section>
+<div class="wrap">
+<div class="section-head center">
+<span class="eyebrow">Vorher – Nachher</span>
+<h2>Was sich konkret verändert</h2>
+</div>
+<div class="compare">
+<div class="card"><h3><svg width="22" height="22" viewBox="0 0 24 24" fill="none" aria-hidden="true"><circle cx="12" cy="12" r="11" fill="#fde8e8"/><path d="M8.5 8.5l7 7M15.5 8.5l-7 7" stroke="#b42318" stroke-width="2.2" stroke-linecap="round"/></svg> Ohne Struktur</h3>
+<ul class="flow"><li>40 Anfragen über verschiedene Kanäle</li><li>Abends sichten, viele Rückrufe</li><li>8 Besichtigungen, oft ohne klare Angaben</li><li>3 Aufträge</li></ul></div>
+<div class="card good"><h3><svg width="22" height="22" viewBox="0 0 24 24" fill="none" aria-hidden="true"><circle cx="12" cy="12" r="11" fill="#e6f5ec"/><path d="M7 12.5l3.2 3.2L17 9" stroke="#14804a" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg> Mit MK Movetica</h3>
+<ul class="flow"><li>40 Anfragen, Antwort am selben Tag</li><li>Angaben vollständig, bevor Sie fahren</li><li>Besichtigungen nur, wo es passt</li><li>Mehr Aufträge bei weniger Aufwand</li></ul></div>
+</div>
+<p class="note">Die Zahlen sind ein Rechenbeispiel, keine Zusage. Der Unterschied liegt nicht in mehr Anfragen, sondern darin, was Sie aus ihnen machen.</p>
+</div>
+</section>
+
+<section class="alt">
+<div class="wrap center">
+<span class="eyebrow">Für wen</span>
+<h2>Gemacht für Betriebe mit vollen Auftragsbüchern</h2>
+<p class="lead" style="margin-bottom:28px">Für Handwerksbetriebe, Bauunternehmen und Bauträger, die regelmäßig Anfragen über Website, E-Mail oder Portale bekommen.</p>
+<div class="tags">
+<span class="tag">Dach</span><span class="tag">Sanitär &amp; Heizung</span><span class="tag">Elektro</span><span class="tag">Maler</span><span class="tag">Fliesen</span><span class="tag">Zimmerei</span><span class="tag">Trockenbau</span><span class="tag">Garten- &amp; Landschaftsbau</span><span class="tag">Bauunternehmen</span><span class="tag">Bauträger</span>
+</div>
+</div>
+</section>
+
+<section>
+<div class="wrap">
+<div class="section-head center">
+<span class="eyebrow">Unser Versprechen</span>
+<h2>Sie behalten die Kontrolle</h2>
+</div>
+<div class="promise">
+<div class="card"><div class="icon"><svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="#1769d6" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3l8 3v6c0 4.5-3.4 8.3-8 9-4.6-.7-8-4.5-8-9V6l8-3z"/><path d="M8.5 12l2.5 2.5 4.5-5"/></svg></div><h3>Nichts ohne Freigabe</h3><p>Preise, Termine und Zusagen kommen nur von Ihnen. Wir bereiten vor – Sie entscheiden.</p></div>
+<div class="card"><div class="icon"><svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="#1769d6" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="4" y="10" width="16" height="11" rx="2"/><path d="M8 10V7a4 4 0 0 1 8 0v3"/></svg></div><h3>Sorgfältig mit Daten</h3><p>Kundendaten nutzen wir nur zur Bearbeitung Ihrer Anfragen. Diese Website setzt keine Cookies und kein Tracking ein.</p></div>
+<div class="card"><div class="icon"><svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="#1769d6" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 22c5 0 9-4 9-9s-4-9-9-9-9 4-9 9 4 9 9 9z"/><path d="M12 7v5l3 2"/></svg></div><h3>Ehrlich und transparent</h3><p>Keine erfundenen Bewertungen, keine Lockangebote. Wenn es für Ihren Betrieb nicht passt, sagen wir es Ihnen.</p></div>
+</div>
+</div>
+</section>
+
+<section class="alt" id="faq">
+<div class="wrap narrow faq">
+<div class="section-head center">
+<span class="eyebrow">Häufige Fragen</span>
+<h2>Gut zu wissen</h2>
+</div>
+<details><summary>Antworten Sie wirklich in meinem Namen?</summary><p>Ja, nach Ihren Vorgaben und in Ihrem Ton. In der Testphase sehen Sie jede Antwort vorab und geben sie frei.</p></details>
+<details><summary>Sagen Sie Kunden Preise oder Termine zu?</summary><p>Nein. Preise, Termine und verbindliche Zusagen kommen ausschließlich von Ihnen. Wir klären nur, was Sie für Ihre Entscheidung brauchen.</p></details>
+<details><summary>Muss ich ein neues Programm einführen?</summary><p>Nein. Wir arbeiten mit den Kanälen, die Sie heute schon nutzen, zum Beispiel E-Mail oder Ihr Kontaktformular.</p></details>
+<details><summary>Was kostet das?</summary><p>Die Ersteinschätzung ist kostenlos und unverbindlich. Danach erhalten Sie ein Angebot, das zu Ihrem Anfragevolumen passt.</p></details>
+<details><summary>Für welche Gewerke eignet sich der Service?</summary><p>Für alle Betriebe aus Handwerk und Bau, die regelmäßig Kundenanfragen bekommen – vom Ein-Mann-Betrieb bis zum Bauunternehmen.</p></details>
+</div>
+</section>
+
+<section>
+<div class="wrap">
+<div class="cta">
+<div><h2>Wie viele Aufträge stecken in Ihren Anfragen?</h2><p>Kostenlose Ersteinschätzung in zwei Minuten. Unverbindlich.</p></div>
+<a class="btn light" href="analyse.html">Jetzt prüfen lassen <span aria-hidden="true">→</span></a>
+</div>
+</div>
+</section>
+</main>
+<footer class="footer">
+<div class="wrap">
+<div>
+<img src="img/logo.png" alt="MK Movetica" width="128" height="34">
+<p>Anfragen-Service für Handwerksbetriebe und Bauunternehmen. Wir beantworten, klären und sortieren – Sie entscheiden.</p>
+</div>
+<div>
+<h4>Seiten</h4>
 <a href="index.html#leistung">Leistung</a>
 <a href="index.html#ablauf">Ablauf</a>
 <a href="ratgeber.html">Ratgeber</a>
-<a href="analyse.html">Analyse anfragen</a>
-</nav>
-
-<!-- HERO -->
-
-<section>
-<div class="container">
-<img src="logo.png" class="logo" alt="MK Movetica Logo">
-<h1>Mehr Aufträge aus den Anfragen,<br>die Sie schon haben.</h1>
-<p>MK Movetica beantwortet und sortiert Kundenanfragen für Handwerksbetriebe und Bauunternehmen. Sie stehen auf der Baustelle – wir sorgen dafür, dass keine Anfrage liegen bleibt.</p>
-<a href="analyse.html" class="btn">Kostenlose Ersteinschätzung</a>
+<a href="analyse.html">Kostenlose Ersteinschätzung</a>
 </div>
-</section>
-
-<!-- PROBLEM -->
-
-<section class="dark">
-<div class="container">
-<h2>Die eigentliche Herausforderung im Betriebsalltag</h2>
-<div class="box">
-<p>Anfragen gibt es genug – aber sie kommen unvollständig, zur falschen Zeit und über viele Wege: Telefon, E-Mail, Website, Portale.</p>
-<br>
-<p>Typische Folgen:</p>
-<p>• Anfragen bleiben tagelang unbeantwortet</p>
-<p>• Rückrufe und Nachfragen kosten Abendstunden</p>
-<p>• Besichtigungen für Aufträge, die nicht passen</p>
-<p>• Der Kunde hat längst einen anderen Betrieb beauftragt</p>
-</div>
-</div>
-</section>
-
-<!-- LEISTUNG -->
-
-<section class="light" id="leistung">
-<div class="container">
-<h2>So unterstützt MK Movetica Ihren Betrieb</h2>
-<div class="cards">
-<div class="card"><h3>1. Schnelle Erstantwort</h3><p>Jede Anfrage bekommt zeitnah eine freundliche, fachlich passende Antwort in Ihrem Namen – nach Ihren Vorgaben.</p></div>
-<div class="card"><h3>2. Fehlende Angaben klären</h3><p>Maße, Fotos, Adresse, Wunschtermin, Budget: Wir fragen gezielt nach, bevor Sie Zeit investieren.</p></div>
-<div class="card"><h3>3. Sortiert und priorisiert</h3><p>Sie erhalten eine klare Übersicht: Was ist ein echter Auftrag, was passt nicht, was eilt.</p></div>
-</div>
-</div>
-</section>
-
-<!-- ABLAUF -->
-
-<section class="dark" id="ablauf">
-<div class="container">
-<h2>Was sich konkret verändert</h2>
-<div class="box">
-<p><strong>Ohne Struktur:</strong></p>
-<p>40 Anfragen → abends sichten → viele Rückrufe → 8 Besichtigungen → 3 Aufträge</p>
-<br>
-<p><strong>Mit MK Movetica:</strong></p>
-<p>40 Anfragen → Antwort am selben Tag → Angaben vollständig → 10 passende Besichtigungen → mehr Aufträge bei weniger Aufwand</p>
-<br>
-<p>Die Zahlen sind ein Beispiel. Der Unterschied liegt nicht in mehr Anfragen, sondern darin, was Sie aus ihnen machen.</p>
-</div>
-</div>
-</section>
-
-<!-- FUER WEN -->
-
-<section class="light">
-<div class="container">
-<h2>Für wen?</h2>
-<div class="box">
-<p>• Handwerksbetriebe, z. B. Dach, Sanitär/Heizung, Elektro, Maler, Fliesen, Garten- und Landschaftsbau</p>
-<p>• Bauunternehmen und Bauträger</p>
-<p>• Betriebe mit regelmäßigen Anfragen über Website, E-Mail oder Portale</p>
-<br>
-<p>Preise und Termine sagen wir nie ohne Ihre Freigabe zu. Sie behalten die Entscheidung – wir sparen Ihnen die Sortierarbeit.</p>
-</div>
-<a href="analyse.html" class="btn">Jetzt Anfrage-Check starten</a>
-</div>
-</section>
-
-<!-- FOOTER -->
-
-<div class="footer">
-© 2026 MK Movetica – Anfragen-Service für Handwerk und Bau<br><br>
-<a href="impressum.html">Impressum</a> | 
+<div>
+<h4>Kontakt &amp; Rechtliches</h4>
+<a href="mailto:service@mkmovetica.de">service@mkmovetica.de</a>
+<a href="impressum.html">Impressum</a>
 <a href="datenschutz.html">Datenschutz</a>
 </div>
-
+<div class="bottom"><span>© 2026 MK Movetica</span><span>Keine Cookies · keine Tracking-Werkzeuge</span></div>
+</div>
+</footer>
 </body>
 </html>
