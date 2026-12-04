@@ -192,3 +192,9 @@ h3{font-size:20px;font-weight:700;margin-bottom:8px}
   .row{grid-template-columns:36px 1fr;}
   .row .chip{grid-column:2;justify-self:start}
 }
+
+/* Ratgeber-Karten */
+a.card.post{text-decoration:none;color:inherit;display:block;transition:box-shadow .15s,transform .15s}
+a.card.post:hover{box-shadow:var(--shadow);transform:translateY(-2px)}
+a.card.post .eyebrow{margin-bottom:10px}
+a.card.post .more{display:inline-block;margin-top:14px;font-weight:700;color:var(--blue)}
