@@ -3,7 +3,8 @@ const { chromium, devices } = require('playwright');
 const fs = require('fs');
 const path = require('path');
 const BASE = process.env.BASE || 'http://localhost:8765/abnahme-app/';
-const OUT = process.env.OUT || '/home/user/t/out';
+const OUT = process.env.OUT || '/tmp/abnahme-out';
+const FOTOS = process.env.FOTOS || '/tmp';
 fs.mkdirSync(OUT, { recursive: true });
 const results = [];
 const ok = (name, cond, extra = '') => { results.push([cond ? 'OK ' : 'FEHLER', name, extra]); if (!cond) process.exitCode = 1; };
@@ -49,7 +50,7 @@ const ok = (name, cond, extra = '') => { results.push([cond ? 'OK ' : 'FEHLER', 
   ok('Projekt angelegt', (await page.textContent('#title')).includes('Schäfer'));
 
   // Vorher-Fotos aus Galerie
-  await pick('#gal', ['/home/user/t/foto1.jpg', '/home/user/t/foto2.jpg']);
+  await pick('#gal', [FOTOS + '/foto1.jpg', FOTOS + '/foto2.jpg']);
   await page.waitForFunction(() => document.querySelectorAll('.photo').length === 2, null, { timeout: 15000 });
   ok('2 Vorher-Fotos gespeichert', true);
   await page.click('.photo >> nth=0');
@@ -99,7 +100,7 @@ const ok = (name, cond, extra = '') => { results.push([cond ? 'OK ' : 'FEHLER', 
   await page.click('#addd');
   await page.fill('[data-di="0"] [data-k=location]', 'Decke über dem Fenster');
   await page.fill('[data-di="0"] [data-k=description]', 'Streifen im Anstrich sichtbar 😀 (Emoji soll im PDF nicht stören)');
-  await pick('[data-shot="0"]', ['/home/user/t/foto3.jpg']);
+  await pick('[data-shot="0"]', [FOTOS + '/foto3.jpg']);
   await page.waitForSelector('[data-di="0"] .photo');
   await page.check('input[name=result][value=vorbehalt]');
   await page.fill('#remarks', 'Nachbesserung am Montag, 8 Uhr. Schlüssel bleibt beim Kunden.');
@@ -196,6 +197,64 @@ const ok = (name, cond, extra = '') => { results.push([cond ? 'OK ' : 'FEHLER', 
     return (await protocolHash(pr)) === pr.hash;
   });
   ok('Prüfsumme passt zum gespeicherten Inhalt', hashOk);
+
+  // Freischaltung: Gratis-Version = 1 Projekt
+  await page.goto(BASE + '#/');
+  await page.waitForSelector('.fab');
+  await page.click('.fab');
+  await page.waitForSelector('text=Vollversion freischalten');
+  ok('Gratis-Grenze: 2. Projekt zeigt Freischalt-Hinweis', (await page.locator('#name').count()) === 0);
+  await page.click('#up-code');
+  await page.waitForSelector('#code');
+  const CODE = process.env.LIC_CODE || '';
+  const bad = CODE.slice(0, 40) + (CODE[40] === 'A' ? 'B' : 'A') + CODE.slice(41);
+  await page.fill('#code', bad);
+  await page.click('#act');
+  await page.waitForTimeout(300);
+  ok('Veränderter Code wird abgelehnt', (await page.locator('#act').count()) === 1);
+  await page.fill('#code', 'MKA-quatsch');
+  await page.click('#act');
+  await page.waitForTimeout(300);
+  ok('Unsinniger Code wird abgelehnt', (await page.locator('#act').count()) === 1);
+  await page.fill('#code', '  ' + CODE.slice(0, 50) + '\n' + CODE.slice(50) + ' ');
+  await page.click('#act');
+  await page.waitForSelector('text=Vollversion aktiv');
+  ok('Echter Code schaltet frei (auch mit Zeilenumbruch)', true);
+  await shot('08-vollversion');
+  await page.goto(BASE + '#/neu');
+  await page.waitForSelector('#name');
+  await page.fill('#name', 'Zweites Projekt');
+  await page.click('button[type=submit]');
+  await page.waitForSelector('#cam');
+  ok('Nach Freischaltung 2. Projekt möglich', true);
+  await page.reload();
+  await page.goto(BASE + '#/');
+  await page.waitForSelector('text=Zweites Projekt');
+  ok('Freischaltung bleibt nach Neuladen', (await page.locator('a:has-text("Gratis-Version")').count()) === 0);
+  const [dl5] = await Promise.all([page.waitForEvent('download'), page.goto(BASE + '#/einstellungen').then(() => page.click('#exp'))]);
+  const backup2 = path.join(OUT, 'sicherung2.json');
+  await dl5.saveAs(backup2);
+
+  // Freischalt-Link in neuem Gerät
+  const ctx3 = await browser.newContext({ ...devices['Pixel 7'] });
+  const p3 = await ctx3.newPage();
+  p3.on('pageerror', (e) => errors.push(String(e)));
+  await p3.goto(BASE + '#/freischalten/' + CODE);
+  await p3.waitForSelector('text=Vollversion freigeschaltet');
+  ok('Freischalt-Link funktioniert', true);
+  await ctx3.close();
+
+  // Sicherung überträgt Freischaltung auf neues Gerät
+  const ctx4 = await browser.newContext({ ...devices['Pixel 7'] });
+  const p4 = await ctx4.newPage();
+  await p4.goto(BASE + '#/einstellungen');
+  const [fc4] = await Promise.all([p4.waitForEvent('filechooser'), p4.click('#imp')]);
+  await fc4.setFiles(backup2);
+  await p4.click('[data-a=yes]');
+  await p4.waitForSelector('text=Zweites Projekt');
+  await p4.goto(BASE + '#/einstellungen');
+  ok('Sicherung überträgt Vollversion', (await p4.locator('text=Vollversion aktiv').count()) === 1);
+  await ctx4.close();
 
   // Demo-Projekt in neuem Kontext + Desktopbreite
   const ctx2 = await browser.newContext({ viewport: { width: 1280, height: 900 } });

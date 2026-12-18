@@ -1,6 +1,6 @@
 /* MK Abnahme – Offline-Speicher für die App-Dateien. Nutzerdaten liegen in IndexedDB, nicht hier. */
-const CACHE = 'mk-abnahme-v1';
-const FILES = ['./', 'index.html', 'app.css?v=1', 'app.js?v=1', 'vendor/jspdf.umd.min.js', 'manifest.webmanifest',
+const CACHE = 'mk-abnahme-v2';
+const FILES = ['./', 'index.html', 'app.css?v=2', 'app.js?v=2', 'vendor/jspdf.umd.min.js', 'manifest.webmanifest',
   'icons/icon-192.png', 'icons/icon-512.png', 'icons/maskable-512.png', 'icons/apple-touch-icon.png'];
 
 self.addEventListener('install', (e) => {

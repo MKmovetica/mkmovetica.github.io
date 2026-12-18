@@ -2,8 +2,13 @@
    Läuft komplett im Browser. Alle Daten liegen in IndexedDB auf dem Gerät, nichts wird an einen Server gesendet. */
 'use strict';
 
-const APP_VERSION = '1.0.0';
+const APP_VERSION = '1.1.0';
 const SETTINGS_KEY = 'mk-abnahme-settings';
+const SHOP_URL = 'https://www.mkmovetica.de/abnahme-app.html';
+const FREE_PROJECTS = 1;
+// Öffentlicher Schlüssel (ECDSA P-256) zum Prüfen der Freischaltcodes. Der private Schlüssel liegt nur bei MK Movetica.
+const LICENSE_PUBKEY = 'BDhffUQNeV0PoB1Zcwp-qmsexn3mCbi5HwbaVpZk78k9Bs_Wom0AltT0USxs5QLjFVvy_Uf3osNCpNM48z1FjaE';
+const BLOCKED_SERIALS = []; // gesperrte Seriennummern (z. B. nach Erstattung oder Weitergabe)
 
 /* ---------- kleine Helfer ---------- */
 const $ = (sel, root = document) => root.querySelector(sel);
@@ -27,6 +32,54 @@ function getSettings() {
   try { return JSON.parse(localStorage.getItem(SETTINGS_KEY)) || {}; } catch { return {}; }
 }
 function saveSettings(s) { localStorage.setItem(SETTINGS_KEY, JSON.stringify(s)); }
+
+/* ---------- Freischaltung (Vollversion) ---------- */
+const b64urlBytes = (s) => Uint8Array.from(atob(s.replace(/-/g, '+').replace(/_/g, '/') + '='.repeat((4 - (s.length % 4)) % 4)), (c) => c.charCodeAt(0));
+let licensed = false;
+
+/* Prüft einen Freischaltcode offline. Gibt {serial, day} zurück oder null. */
+async function verifyLicense(code) {
+  try {
+    code = String(code || '').replace(/\s+/g, '');
+    if (!/^MKA-[A-Za-z0-9_-]{90,100}$/.test(code)) return null;
+    const raw = b64urlBytes(code.slice(4));
+    if (raw.length !== 71 || raw[0] !== 1) return null;
+    const payload = raw.slice(0, 7), sig = raw.slice(7);
+    const key = await crypto.subtle.importKey('raw', b64urlBytes(LICENSE_PUBKEY), { name: 'ECDSA', namedCurve: 'P-256' }, false, ['verify']);
+    const ok = await crypto.subtle.verify({ name: 'ECDSA', hash: 'SHA-256' }, key, sig, payload);
+    if (!ok) return null;
+    const dv = new DataView(payload.buffer);
+    const serial = dv.getUint32(1), day = dv.getUint16(5);
+    if (BLOCKED_SERIALS.includes(serial)) return null;
+    return { serial, day };
+  } catch { return null; }
+}
+async function refreshLicense() {
+  const l = getSettings().license;
+  licensed = Boolean(l && (await verifyLicense(l.code)));
+  return licensed;
+}
+async function activateLicense(code) {
+  const info = await verifyLicense(code);
+  if (!info) return null;
+  const s = getSettings();
+  s.license = { code: String(code).replace(/\s+/g, ''), serial: info.serial, activatedAt: new Date().toISOString() };
+  saveSettings(s);
+  licensed = true;
+  askPersist();
+  return info;
+}
+async function canAddProject() {
+  if (licensed) return true;
+  const own = (await dbAll('projects')).filter((p) => !p.demo);
+  return own.length < FREE_PROJECTS;
+}
+function showUpsell() {
+  openModal(`<h2 style="margin-top:0">Vollversion freischalten</h2>
+    <p>Die Gratis-Version enthält <b>${FREE_PROJECTS} Projekt</b> mit allen Funktionen. Für beliebig viele Projekte schalten Sie die Vollversion frei: einmal bezahlen, kein Abo.</p>
+    <div class="btns"><a class="btn" href="${SHOP_URL}" target="_blank" rel="noopener">Vollversion kaufen</a><a class="btn ghost" href="#/einstellungen" id="up-code">Ich habe schon einen Freischaltcode</a></div>
+    <p class="hint">Ihre Daten bleiben erhalten. Das Beispielprojekt zählt nicht mit.</p>`, (s) => { $('#up-code', s).onclick = () => closeModal(); });
+}
 
 /* ---------- Datenbank (IndexedDB) ---------- */
 let dbPromise;
@@ -244,8 +297,12 @@ async function route() {
   try {
     if (!parts.length) return await renderList();
     const [a, b, c, d] = parts;
-    if (a === 'neu') return await renderProjectForm(null);
+    if (a === 'neu') {
+      if (!(await canAddProject())) { history.replaceState(null, '', '#/'); await renderList(); showUpsell(); return; }
+      return await renderProjectForm(null);
+    }
     if (a === 'einstellungen') return renderSettings();
+    if (a === 'freischalten') return await renderActivate(parts.slice(1).join('/'));
     if (a === 'info') return renderInfo();
     if (a === 'p' && c === 'bearbeiten') return await renderProjectForm(b);
     if (a === 'p') return await renderProject(b, c || 'fotos');
@@ -285,7 +342,7 @@ async function renderList() {
       }).join('') || '<p class="muted">Nichts gefunden.</p>');
   }
   view().innerHTML = `${setup}${install}<h1>Projekte</h1>${body}${projects.length ? '<a class="btn fab" href="#/neu">+ Neues Projekt</a>' : ''}
-    <p class="small muted" style="margin-top:24px;text-align:center"><a href="#/info">Datenschutz und Hinweise</a> · Version ${APP_VERSION}</p>`;
+    <p class="small muted" style="margin-top:24px;text-align:center"><a href="#/info">Datenschutz und Hinweise</a> · ${licensed ? 'Vollversion' : '<a href="#/einstellungen">Gratis-Version</a>'} · Version ${APP_VERSION}</p>`;
   const qEl = $('#q');
   if (qEl) qEl.addEventListener('input', debounce(() => { renderList.q = qEl.value; renderList().then(() => { const n = $('#q'); n.focus(); n.setSelectionRange(n.value.length, n.value.length); }); }, 250));
   const demo = $('#demo');
@@ -928,6 +985,11 @@ function renderSettings() {
     <label for="signer">Wer unterschreibt für den Betrieb?</label><input type="text" id="signer" value="${esc(s.signer)}" placeholder="Vor- und Nachname">
     <label for="trade">Standard-Gewerk</label><input type="text" id="trade" value="${esc(s.trade)}" placeholder="z. B. Malerbetrieb">
     <div class="btns"><button class="btn" type="submit">Speichern</button></div></form>
+  <div class="card" id="lic"><h3>Vollversion</h3>${licensed
+    ? `<p class="locked" style="margin:8px 0 0">Vollversion aktiv · Lizenz Nr. ${esc(s.license.serial)}<br><span class="small">freigeschaltet am ${esc(fmtDate(s.license.activatedAt))}</span></p>`
+    : `<p class="small">Gratis-Version: ${FREE_PROJECTS} Projekt mit allen Funktionen. Mit der Vollversion legen Sie beliebig viele Projekte an.</p>
+      <label for="code">Freischaltcode</label><textarea id="code" rows="3" placeholder="MKA-…" autocomplete="off" autocapitalize="off" spellcheck="false" style="min-height:72px;font-family:ui-monospace,monospace;font-size:14px"></textarea>
+      <div class="btns two"><a class="btn ghost" href="${SHOP_URL}" target="_blank" rel="noopener">Kaufen</a><button class="btn" type="button" id="act">Freischalten</button></div>`}</div>
   <div class="card"><h3>Datensicherung</h3>
     <p class="small">Alle Daten liegen nur auf diesem Gerät. Wenn das Handy verloren geht oder die Browserdaten gelöscht werden, sind sie weg. Speichern Sie deshalb regelmäßig eine Sicherung (z. B. in Ihrer Cloud oder per E-Mail an sich selbst).</p>
     <p class="small muted" id="usage"></p>
@@ -946,6 +1008,13 @@ function renderSettings() {
   if (navigator.storage && navigator.storage.estimate) {
     navigator.storage.estimate().then((est) => { $('#usage') && ($('#usage').textContent = `Belegt: ${(est.usage / 1048576).toFixed(1)} MB`); }).catch(() => {});
   }
+  const act = $('#act');
+  if (act) act.onclick = async () => {
+    const info = await activateLicense($('#code').value);
+    if (!info) { toast('Dieser Freischaltcode ist ungültig. Bitte vollständig einfügen.'); return; }
+    toast('Vollversion freigeschaltet. Danke!');
+    renderSettings();
+  };
   $('#exp').onclick = exportBackup;
   $('#imp').onclick = importBackup;
 }
@@ -983,11 +1052,21 @@ async function importBackup() {
     for (const p of data.projects) await dbPut('projects', p);
     for (const p of data.protocols || []) await dbPut('protocols', p);
     for (const p of data.photos || []) await dbPut('photos', { ...p, blob: await toBlob(p.blob), thumb: await toBlob(p.thumb) });
-    if (data.settings && !getSettings().company) saveSettings(data.settings);
+    if (data.settings && !getSettings().company) saveSettings({ ...data.settings, license: getSettings().license });
+    if (data.settings && data.settings.license && !licensed) await activateLicense(data.settings.license.code);
     toast('Sicherung geladen');
     location.hash = '#/';
   };
   inp.click();
+}
+
+async function renderActivate(code) {
+  setBar('Freischalten', '#/');
+  if (licensed) { toast('Die Vollversion ist schon aktiv'); location.replace('#/einstellungen'); return; }
+  const info = await activateLicense(decodeURIComponent(code || ''));
+  view().innerHTML = info
+    ? `<div class="locked">Vollversion freigeschaltet (Lizenz Nr. ${esc(info.serial)}). Sie können jetzt beliebig viele Projekte anlegen.</div><a class="btn block" href="#/">Zu den Projekten</a>`
+    : `<div class="card"><h3>Code ungültig</h3><p class="small">Bitte kopieren Sie den Freischaltcode vollständig aus der Bestell-E-Mail und fügen Sie ihn in den Einstellungen ein.</p><a class="btn" href="#/einstellungen">Zu den Einstellungen</a></div>`;
 }
 
 function renderInfo() {
@@ -1014,4 +1093,4 @@ document.addEventListener('keydown', (e) => { if (e.key === 'Escape' && !$('#mod
 if ('serviceWorker' in navigator && location.protocol !== 'file:') {
   navigator.serviceWorker.register('sw.js').catch((err) => console.warn('Service Worker', err));
 }
-route();
+refreshLicense().finally(route);
