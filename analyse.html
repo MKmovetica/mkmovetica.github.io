@@ -40,7 +40,9 @@
 </div></div>
 <section style="padding-top:48px">
 <div class="wrap formgrid">
-<form id="analysis-form" class="formcard">
+<form id="analysis-form" class="formcard" action="https://form.taxi/s/6z9gcaq7" method="post">
+<input type="hidden" name="_subject" value="Neue Anfrage über mkmovetica.de">
+<div style="display:none" aria-hidden="true"><label for="f-gotcha">Bitte leer lassen</label><input id="f-gotcha" type="text" name="_gotcha" tabindex="-1" autocomplete="off"></div>
 <div class="two">
 <div class="field"><label for="f-branche">Branche</label>
 <select id="f-branche" name="Branche" required><option value="">Bitte auswählen</option><option>Handwerk</option><option>Bau / Bauträger</option><option>Andere Branche</option></select></div>
@@ -60,7 +62,7 @@
 <div class="field"><label for="f-mail">E-Mail-Adresse für die Rückmeldung</label>
 <input id="f-mail" type="email" name="email" autocomplete="email" required></div>
 <label class="consent"><input type="checkbox" name="Datenschutz" value="akzeptiert" required>
-<span>Ich habe die <a href="datenschutz.html">Datenschutzerklärung</a> gelesen und bin einverstanden, dass meine Angaben zur Bearbeitung meiner Anfrage verarbeitet und dafür über Formspree (USA) übermittelt werden.</span></label>
+<span>Ich habe die <a href="datenschutz.html">Datenschutzerklärung</a> gelesen und bin einverstanden, dass meine Angaben zur Bearbeitung meiner Anfrage verarbeitet und dafür über den Dienstleister Form.taxi (Österreich, Server in Deutschland) übermittelt werden.</span></label>
 <button class="btn" type="submit">Ersteinschätzung anfordern <span aria-hidden="true">→</span></button>
 <div class="formerr" id="formerr" role="alert">Das Senden hat nicht geklappt. Bitte versuchen Sie es erneut oder schreiben Sie an <a href="mailto:service@mkmovetica.de">service@mkmovetica.de</a>.</div>
 </form>
@@ -78,8 +80,9 @@ form.addEventListener("submit",async function(e){
 e.preventDefault();err.style.display="none";
 var b=form.querySelector("button");b.disabled=true;b.style.opacity=.7;
 try{
-var r=await fetch("https://formspree.io/f/mnjbbbnk",{method:"POST",body:new FormData(form),headers:{"Accept":"application/json"}});
-if(r.ok){window.location.href="danke.html";return;}
+var r=await fetch(form.action,{method:"POST",body:new FormData(form),headers:{"Accept":"application/json"}});
+var a=await r.json();
+if(r.ok&&a.success===true){window.location.href="danke.html";return;}
 }catch(x){}
 err.style.display="block";b.disabled=false;b.style.opacity=1;
 });
